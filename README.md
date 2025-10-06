@@ -54,9 +54,21 @@
 
 ## 🚀 Acesse as Demos Online
 
-- **🏠 Página Principal:** [paybill-demos.github.io](https://seu-usuario.github.io/paybill-demos)
-- **📱 App do Cliente:** [App Cliente Demo](https://seu-usuario.github.io/paybill-demos/cliente.html)
-- **📊 Dashboard Restaurante:** [Dashboard Demo](https://seu-usuario.github.io/paybill-demos/dashboard.html)
+### 🌐 **URLs Principais:**
+- **🏠 Site Vercel:** [paybill-demos.vercel.app](https://paybill-demos.vercel.app)
+- **📱 App Cliente:** [cliente.html](https://paybill-demos.vercel.app/cliente.html)
+- **📈 Dashboard:** [dashboard.html](https://paybill-demos.vercel.app/dashboard.html)
+
+### 🔧 **Testar no GitHub:**
+- **💻 Codespaces:** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ThiThs/paybill-demos)
+- **🌐 GitHub Pages:** [thiths.github.io/paybill-demos](https://thiths.github.io/paybill-demos)
+- **👁️ Preview:** [htmlpreview.github.io](https://htmlpreview.github.io/?https://github.com/ThiThs/paybill-demos/blob/main/index.html)
+
+### 📱 **Instalar PWA:**
+1. Abra [cliente.html](https://paybill-demos.vercel.app/cliente.html) no Chrome mobile
+2. Menu → "Instalar PayBill"
+3. Ícone aparece na tela inicial
+4. Funciona como app nativo!
 
 ## 📱 Demo do App Cliente
 
