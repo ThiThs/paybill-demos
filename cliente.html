@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayBill - Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #1976d2;
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #1565c0;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #1976d2;
+            color: #1976d2;
+        }
+        
+        .btn-outline:hover {
+            background: #1976d2;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .qr-icon {
+            font-size: 80px;
+            color: #1976d2;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+        
+        .input:focus {
+            outline: none;
+            border-color: #1976d2;
+        }
+        
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        
+        .total {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1976d2;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .success {
+            text-align: center;
+            color: #4caf50;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .steps {
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+        }
+        
+        .step-icon {
+            color: #1976d2;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Botão de voltar -->
+    <div style="position: fixed; top: 20px; left: 20px; z-index: 1000;">
+        <a href="index.html" style="text-decoration: none; background: #1976d2; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.9rem;">← Voltar ao Menu</a>
+    </div>
+    
+    <!-- Tela 1: Boas vindas -->
+    <div id="welcome" class="container">
+        <div class="card">
+            <h1>PayBill</h1>
+            <p class="subtitle">Pague sua conta com facilidade</p>
+            
+            <div class="card">
+                <h3>Como funciona:</h3>
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-icon">📱</span>
+                        <span>1. Escaneie o QR Code da mesa</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-icon">👤</span>
+                        <span>2. Informe seu CPF</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-icon">💰</span>
+                        <span>3. Visualize e pague sua conta</span>
+                    </div>
+                    <div class="step">
+                        <span class="step-icon">⚡</span>
+                        <span>4. Pronto! Rápido e seguro</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="showQRScanner()">
+                📱 Começar - Escanear QR Code
+            </button>
+            
+            <p style="text-align: center; color: #666; margin-top: 12px;">
+                Escaneie o QR Code localizado na sua mesa
+            </p>
+        </div>
+    </div>
+
+    <!-- Tela 2: QR Scanner -->
+    <div id="qrscanner" class="container hidden">
+        <div class="card">
+            <h2>Escaneie o QR Code da Mesa</h2>
+            
+            <div class="qr-icon">📱</div>
+            <p style="text-align: center; margin-bottom: 20px;">
+                Posicione o QR Code da mesa dentro da câmera
+            </p>
+            
+            <button class="btn btn-outline" onclick="simulateQRScan()" id="scanBtn">
+                Simular Escaneamento (Demo)
+            </button>
+            
+            <div id="scanning" class="hidden" style="text-align: center; padding: 20px;">
+                <div style="color: #1976d2;">🔄 Escaneando...</div>
+            </div>
+            
+            <button class="btn" onclick="showWelcome()" style="background: transparent; color: #666;">
+                Voltar
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela 3: CPF Input -->
+    <div id="cpfinput" class="container hidden">
+        <div class="card">
+            <h2>Confirme seus dados</h2>
+            
+            <div class="card" style="background: #e3f2fd;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <strong>Mesa identificada!</strong>
+                    <span style="background: #1976d2; color: white; padding: 4px 12px; border-radius: 16px;">
+                        Mesa 5
+                    </span>
+                </div>
+                <p style="margin-top: 8px; color: #666;">Capacidade: 4 pessoas</p>
+            </div>
+            
+            <div class="card">
+                <h3>Informe seu CPF</h3>
+                <input type="text" class="input" id="cpfInput" placeholder="000.000.000-00" maxlength="14">
+                <p style="color: #666; font-size: 0.9rem; margin-bottom: 16px;">
+                    Seu CPF será usado para identificar seus pedidos
+                </p>
+                <button class="btn btn-primary" onclick="submitCPF()" id="submitBtn">
+                    Continuar
+                </button>
+            </div>
+            
+            <button class="btn" onclick="showQRScanner()" style="background: transparent; color: #666;">
+                Escanear novamente
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela 4: Conta -->
+    <div id="bill" class="container hidden">
+        <div class="card">
+            <button onclick="goBack()" style="background: none; border: none; color: #1976d2; margin-bottom: 16px;">
+                ← Voltar
+            </button>
+            
+            <h2>Sua Conta</h2>
+            
+            <div class="card" style="background: #e3f2fd;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <strong>Mesa 5</strong><br>
+                        <span style="color: #666;">CPF: <span id="maskedCpf"></span></span>
+                    </div>
+                    <div style="font-size: 2rem; color: #1976d2;">🧾</div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Seus Pedidos</h3>
+                <div class="order-item">
+                    <div>
+                        <strong>1x Hambúrguer Clássico</strong><br>
+                        <span style="color: #666;">Pão, carne, queijo, alface e tomate</span>
+                    </div>
+                    <div>
+                        <strong>R$ 25,90</strong><br>
+                        <span style="color: #4caf50; font-size: 0.9rem;">Entregue</span>
+                    </div>
+                </div>
+                <div class="order-item">
+                    <div>
+                        <strong>2x Coca-Cola 350ml</strong><br>
+                        <span style="color: #666;">Refrigerante gelado</span>
+                    </div>
+                    <div>
+                        <strong>R$ 13,80</strong><br>
+                        <span style="color: #4caf50; font-size: 0.9rem;">Entregue</span>
+                    </div>
+                </div>
+                <div class="order-item">
+                    <div>
+                        <strong>1x Batata Frita</strong><br>
+                        <span style="color: #666;">Porção crocante</span><br>
+                        <span style="color: #888; font-size: 0.8rem;">Obs: Sem sal</span>
+                    </div>
+                    <div>
+                        <strong>R$ 12,90</strong><br>
+                        <span style="color: #ff9800; font-size: 0.9rem;">Pronto</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>Resumo da Conta</h3>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span>Subtotal:</span>
+                    <span>R$ 52,60</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                    <span>Taxa de serviço (10%):</span>
+                    <span>R$ 5,26</span>
+                </div>
+                <hr>
+                <div class="total">
+                    Total: R$ 57,86
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="showPayment()">
+                💳 Pagar Conta - R$ 57,86
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela 5: Pagamento -->
+    <div id="payment" class="container hidden">
+        <div class="card">
+            <button onclick="showBill()" style="background: none; border: none; color: #1976d2; margin-bottom: 16px;">
+                ← Voltar para Conta
+            </button>
+            
+            <h2>Pagamento</h2>
+            
+            <div class="total">Total: R$ 57,86</div>
+            
+            <div class="card">
+                <h3>Escolha a forma de pagamento:</h3>
+                <button class="btn btn-outline" onclick="payWithPix()">
+                    💳 PIX - Instantâneo
+                </button>
+                <button class="btn btn-outline" onclick="payWithCard('debit')">
+                    💳 Cartão de Débito
+                </button>
+                <button class="btn btn-outline" onclick="payWithCard('credit')">
+                    💳 Cartão de Crédito
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela 6: PIX -->
+    <div id="pixpayment" class="container hidden">
+        <div class="card">
+            <h2>PIX - Escaneie o QR Code</h2>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <div style="width: 200px; height: 200px; border: 2px dashed #ccc; margin: 0 auto; display: flex; align-items: center; justify-content: center; border-radius: 8px;">
+                    <span style="font-size: 80px; color: #1976d2;">💳</span>
+                </div>
+            </div>
+            
+            <div style="background: #e3f2fd; padding: 12px; border-radius: 8px; margin-bottom: 20px;">
+                <strong>ℹ️ Use o app do seu banco para escanear o QR Code acima</strong>
+            </div>
+            
+            <button class="btn btn-success" onclick="confirmPayment()">
+                ✅ Simular Pagamento Confirmado
+            </button>
+            
+            <button class="btn" onclick="showPayment()" style="background: transparent; color: #666; margin-top: 12px;">
+                Voltar
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela 7: Sucesso -->
+    <div id="success" class="container hidden">
+        <div class="card">
+            <div class="success">
+                <div style="font-size: 80px; margin-bottom: 20px;">✅</div>
+                <h2>Pagamento Realizado!</h2>
+                <p style="margin: 20px 0; font-size: 1.1rem;">
+                    Obrigado por escolher nosso restaurante!
+                </p>
+                
+                <div style="background: #e8f5e8; padding: 16px; border-radius: 8px; margin: 20px 0;">
+                    <strong>Detalhes do pagamento:</strong><br>
+                    💳 PIX<br>
+                    💰 R$ 57,86<br>
+                    📅 <span id="paymentDate"></span>
+                </div>
+                
+                <button class="btn btn-primary" onclick="resetDemo()">
+                    🏠 Nova Simulação
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentCPF = '';
+
+        function showWelcome() {
+            hideAll();
+            document.getElementById('welcome').classList.remove('hidden');
+        }
+
+        function showQRScanner() {
+            hideAll();
+            document.getElementById('qrscanner').classList.remove('hidden');
+        }
+
+        function showCPFInput() {
+            hideAll();
+            document.getElementById('cpfinput').classList.remove('hidden');
+        }
+
+        function showBill() {
+            hideAll();
+            document.getElementById('bill').classList.remove('hidden');
+            const maskedCPF = currentCPF.replace(/(\d{3})\d{6}(\d{2})/, '$1.***.***-$2');
+            document.getElementById('maskedCpf').textContent = maskedCPF;
+        }
+
+        function showPayment() {
+            hideAll();
+            document.getElementById('payment').classList.remove('hidden');
+        }
+
+        function showPixPayment() {
+            hideAll();
+            document.getElementById('pixpayment').classList.remove('hidden');
+        }
+
+        function showSuccess() {
+            hideAll();
+            document.getElementById('success').classList.remove('hidden');
+            document.getElementById('paymentDate').textContent = new Date().toLocaleString();
+        }
+
+        function hideAll() {
+            const screens = ['welcome', 'qrscanner', 'cpfinput', 'bill', 'payment', 'pixpayment', 'success'];
+            screens.forEach(screen => {
+                document.getElementById(screen).classList.add('hidden');
+            });
+        }
+
+        function simulateQRScan() {
+            const btn = document.getElementById('scanBtn');
+            const scanning = document.getElementById('scanning');
+            
+            btn.classList.add('hidden');
+            scanning.classList.remove('hidden');
+            
+            setTimeout(() => {
+                showCPFInput();
+            }, 1500);
+        }
+
+        function formatCPF(cpf) {
+            return cpf.replace(/\D/g, '').replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+        }
+
+        // Auto-formatar CPF
+        document.addEventListener('DOMContentLoaded', function() {
+            const cpfInput = document.getElementById('cpfInput');
+            if (cpfInput) {
+                cpfInput.addEventListener('input', function(e) {
+                    e.target.value = formatCPF(e.target.value);
+                });
+            }
+        });
+
+        function submitCPF() {
+            const cpf = document.getElementById('cpfInput').value;
+            if (cpf.replace(/\D/g, '').length === 11) {
+                currentCPF = cpf;
+                setTimeout(() => {
+                    showBill();
+                }, 1000);
+            } else {
+                alert('CPF deve ter 11 dígitos');
+            }
+        }
+
+        function payWithPix() {
+            setTimeout(() => {
+                showPixPayment();
+            }, 1000);
+        }
+
+        function payWithCard(type) {
+            setTimeout(() => {
+                showSuccess();
+            }, 3000);
+        }
+
+        function confirmPayment() {
+            showSuccess();
+        }
+
+        function resetDemo() {
+            currentCPF = '';
+            document.getElementById('cpfInput').value = '';
+            showWelcome();
+        }
+
+        function goBack() {
+            showCPFInput();
+        }
+
+        // Iniciar na tela de boas vindas
+        showWelcome();
+    </script>
+</body>
+</html>

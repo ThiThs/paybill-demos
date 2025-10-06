@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PayBill - Sistema de Pagamento para Restaurantes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+        
+        .header h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        
+        .header .description {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .demos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .demo-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .demo-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+        
+        .demo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .demo-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+        
+        .demo-card.client .demo-icon {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .demo-card.restaurant .demo-icon {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .demo-card h2 {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: #333;
+        }
+        
+        .demo-card .role {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+        
+        .features {
+            text-align: left;
+            margin-bottom: 32px;
+        }
+        
+        .features h3 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #333;
+        }
+        
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .features li {
+            padding: 6px 0;
+            color: #666;
+            position: relative;
+            padding-left: 24px;
+        }
+        
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4caf50;
+            font-weight: bold;
+        }
+        
+        .demo-button {
+            display: inline-block;
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .demo-card.client .demo-button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .demo-card.restaurant .demo-button {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .info-section {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+        
+        .info-section h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+            font-size: 2rem;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .info-item {
+            text-align: center;
+        }
+        
+        .info-item .icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin: 0 auto 16px;
+        }
+        
+        .info-item h3 {
+            margin-bottom: 12px;
+            color: #333;
+        }
+        
+        .info-item p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 40px;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .demos-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .demo-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>PayBill</h1>
+            <div class="subtitle">Sistema Inteligente de Pagamento para Restaurantes</div>
+            <p class="description">
+                Revolucione a experiência gastronômica com pagamentos rápidos, seguros e sem complicações. 
+                Teste nossa solução completa através das demos interativas abaixo.
+            </p>
+        </header>
+        
+        <div class="demos-grid">
+            <div class="demo-card client">
+                <div class="demo-icon">📱</div>
+                <h2>App do Cliente</h2>
+                <div class="role">Para clientes do restaurante</div>
+                
+                <div class="features">
+                    <h3>Funcionalidades:</h3>
+                    <ul>
+                        <li>Escaneamento de QR Code</li>
+                        <li>Registro rápido com CPF</li>
+                        <li>Visualização da conta</li>
+                        <li>Pagamento PIX instantâneo</li>
+                        <li>Pagamento com cartão</li>
+                        <li>Confirmação em tempo real</li>
+                    </ul>
+                </div>
+                
+                <a href="cliente.html" class="demo-button">
+                    🚀 Testar App do Cliente
+                </a>
+            </div>
+            
+            <div class="demo-card restaurant">
+                <div class="demo-icon">🏪</div>
+                <h2>Dashboard Restaurante</h2>
+                <div class="role">Para garçons e gestores</div>
+                
+                <div class="features">
+                    <h3>Funcionalidades:</h3>
+                    <ul>
+                        <li>Monitoramento de mesas</li>
+                        <li>Controle de pedidos</li>
+                        <li>Gestão de pagamentos</li>
+                        <li>Relatórios em tempo real</li>
+                        <li>Notificações automáticas</li>
+                        <li>Analytics de vendas</li>
+                    </ul>
+                </div>
+                
+                <a href="dashboard.html" class="demo-button">
+                    📊 Testar Dashboard
+                </a>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h2>Por que escolher o PayBill?</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="icon">⚡</div>
+                    <h3>Rapidez</h3>
+                    <p>Pagamentos instantâneos com PIX e processamento de cartão em segundos. Sem filas, sem espera.</p>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon">🔒</div>
+                    <h3>Segurança</h3>
+                    <p>Criptografia de ponta a ponta, conformidade com LGPD e proteção de dados financeiros.</p>
+                </div>
+                
+                <div class="info-item">
+                    <div class="icon">📈</div>
+                    <h3>Inteligência</h3>
+                    <p>Relatórios detalhados, analytics de vendas e insights para otimizar seu negócio.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>© 2024 PayBill - Transformando a experiência gastronômica</p>
+            <p>Demo interativa • Todas as transações são simuladas</p>
+        </footer>
+    </div>
+</body>
+</html>
