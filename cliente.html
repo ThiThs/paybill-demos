@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PayBill - Demo</title>
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#1976d2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PayBill">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDgiIGZpbGw9IiMxOTc2ZDIiLz4KPHN2ZyB4PSIzMiIgeT0iMzIiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTE5IDdoLTNWNmEyLTIgMCAwIDAtMi0ySDhhMi0yIDAgMCAwLTIgMnYxSDVhMyAzIDAgMCAwLTMgM3Y4YTMgMyAwIDAgMCAzIDNoMTRhMyAzIDAgMCAwIDMtM1YxMGEzIDMgMCAwIDAtMy0zWk04IDZoOHYxSDhWNlptMyA4YTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFptOCAwYTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFoiLz4KPC9zdmc+Cjwvc3ZnPg==">
     <style>
         * {
             margin: 0;
@@ -512,6 +520,32 @@
 
         // Iniciar na tela de boas vindas
         showWelcome();
+        
+        // Registrar Service Worker para PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/paybill-demos/sw.js')
+                    .then((registration) => {
+                        console.log('✅ ServiceWorker registrado:', registration.scope);
+                        
+                        // Verificar se pode instalar como PWA
+                        window.addEventListener('beforeinstallprompt', (e) => {
+                            e.preventDefault();
+                            console.log('📱 PWA pode ser instalado!');
+                            
+                            // Mostrar prompt de instalação após 3 segundos
+                            setTimeout(() => {
+                                if (confirm('Instalar PayBill como app no seu celular?')) {
+                                    e.prompt();
+                                }
+                            }, 3000);
+                        });
+                    })
+                    .catch((error) => {
+                        console.log('❌ ServiceWorker falhou:', error);
+                    });
+            });
+        }
     </script>
 </body>
 </html>
