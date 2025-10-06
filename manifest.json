@@ -1,0 +1,44 @@
+{
+  "name": "PayBill - Pagamento Restaurante",
+  "short_name": "PayBill",
+  "description": "Pague sua conta do restaurante com facilidade e rapidez",
+  "start_url": "/paybill-demos/cliente.html",
+  "display": "standalone",
+  "background_color": "#1976d2",
+  "theme_color": "#1976d2",
+  "orientation": "portrait-primary",
+  "scope": "/paybill-demos/",
+  "lang": "pt-BR",
+  "categories": ["food", "business", "finance"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMxOTc2ZDIiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPgo8cGF0aCBkPSJNMTkgN2gtM1Y2YTItMiAwIDAgMC0yLTJIOGEyIDIgMCAwIDAtMiAydjFINWEzIDMgMCAwIDAtMyAzdjhhMyAzIDAgMCAwIDMgM2gxNGEzIDMgMCAwIDAgMy0zVjEwYTMgMyAwIDAgMC0zLTNaTTggNmg4djFIOFY2Wk0xMSAxNGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBabTggMGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBaIi8+Cjwvc3ZnPgo8L3N2Zz4=",
+      "sizes": "48x48",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzIiIHZpZXdCb3g9IjAgMCA3MiA3MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjcyIiBoZWlnaHQ9IjcyIiByeD0iMTYiIGZpbGw9IiMxOTc2ZDIiLz4KPHN2ZyB4PSIxMiIgeT0iMTIiIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xOSA3aC0zVjZhMi0yIDAgMCAwLTItMkg4YTItMiAwIDAgMC0yIDJ2MUg1YTMgMyAwIDAgMC0zIDN2OGEzIDMgMCAwIDAgMyAzaDE0YTMgMyAwIDAgMCAzLTNWMTBhMyAzIDAgMCAwLTMtM1pNOCA2aDh2MUg4VjZabTMgOGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBabTggMGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBaIi8+Cjwvc3ZnPgo8L3N2Zz4=",
+      "sizes": "72x72",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDgiIGZpbGw9IiMxOTc2ZDIiLz4KPHN2ZyB4PSIzMiIgeT0iMzIiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0iTTE5IDdoLTNWNmEyLTIgMCAwIDAtMi0ySDhhMi0yIDAgMCAwLTIgMnYxSDVhMyAzIDAgMCAwLTMgM3Y4YTMgMyAwIDAgMCAzIDNoMTRhMyAzIDAgMCAwIDMtM1YxMGEzIDMgMCAwIDAtMy0zWk04IDZoOHYxSDhWNlptMyA4YTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFptOCAwYTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFoiLz4KPC9zdmc+Cjwvc3ZnPg==",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTI4IiBmaWxsPSIjMTk3NmQyIi8+CjxzdmcgeD0iODUiIHk9Ijg1IiB3aWR0aD0iMzQyIiBoZWlnaHQ9IjM0MiIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSJ3aGl0ZSI+CjxwYXRoIGQ9Ik0xOSA3aC0zVjZhMi0yIDAgMCAwLTItMkg4YTItMiAwIDAgMC0yIDJ2MUg1YTMgMyAwIDAgMC0zIDN2OGEzIDMgMCAwIDAgMyAzaDE0YTMgMyAwIDAgMCAzLTNWMTBhMyAzIDAgMCAwLTMtM1pNOCA2aDh2MUg4VjZabTMgOGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBabTggMGEzIDMgMCAwIDEtNiAwIDMgMyAwIDAgMSA2IDBaIi8+Cjwvc3ZnPgo8L3N2Zz4=",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTQwIiBoZWlnaHQ9IjcyMCIgdmlld0JveD0iMCAwIDU0MCA3MjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1NDAiIGhlaWdodD0iNzIwIiBmaWxsPSIjZjVmNWY1Ii8+CjxyZWN0IHg9IjIwIiB5PSI4MCIgd2lkdGg9IjUwMCIgaGVpZ2h0PSI1NjAiIHJ4PSIxMiIgZmlsbD0id2hpdGUiLz4KPHN2ZyB4PSIyMjAiIHk9IjE4MCIgd2lkdGg9IjEwMCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjMTk3NmQyIj4KPHBhdGggZD0iTTE5IDdoLTNWNmEyLTIgMCAwIDAtMi0ySDhhMi0yIDAgMCAwLTIgMnYxSDVhMyAzIDAgMCAwLTMgM3Y4YTMgMyAwIDAgMCAzIDNoMTRhMyAzIDAgMCAwIDMtM1YxMGEzIDMgMCAwIDAtMy0zWk04IDZoOHYxSDhWNlptMyA4YTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFptOCAwYTMgMyAwIDAgMS02IDAgMyAzIDAgMCAxIDYgMFoiLz4KPC9zdmc+CjxjaXJjbGUgY3g9IjI3MCIgY3k9IjM4MCIgcj0iNDAiIGZpbGw9IiMxOTc2ZDIiLz4KPHN2ZyB4PSIyNTAiIHk9IjM2MCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IndoaXRlIj4KPHBhdGggZD0ibTEyIDJsNCA5aDctNWwtOCA4IDMgN0wxMiAxOGwtNiAzIDMtN0w5IDZoN3oiLz4KPC9zdmc+Cjx0ZXh0IHg9IjI3MCIgeT0iNDYwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmaWxsPSIjMzMzIj5QYXlCaWxsPC90ZXh0Pgo8dGV4dCB4PSIyNzAiIHk9IjQ5MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxNiIgZmlsbD0iIzY2NiI+UGFnYW1lbnRvIFJhcGlkbyBlIEbDoWNpbDwvdGV4dD4KPC9zdmc+",
+      "sizes": "540x720",
+      "type": "image/svg+xml",
+      "form_factor": "narrow"
+    }
+  ]
+}
